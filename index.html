@@ -71,22 +71,28 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .btn-ghost:hover{border-color:var(--ink)}
 
 /* hero composition: wallet phone, photo, payment card, POS terminal */
-.stack{position:relative;width:100%;max-width:500px;aspect-ratio:1/1;justify-self:end;perspective:1100px;container-type:inline-size;margin:0}
+.stack{width:100%;max-width:500px;justify-self:end;margin:0}
+.scene{position:relative;width:100%;aspect-ratio:1/.96;perspective:1100px;container-type:inline-size}
 .idcard{position:absolute;right:5%;top:2%;width:50%;aspect-ratio:291/330;border-radius:var(--r-lg);overflow:hidden;background:var(--cobalt-soft);transform:rotate(5deg);box-shadow:0 24px 60px -28px rgba(14,26,58,.55);border:5px solid var(--surface);z-index:2}
 .idcard img{width:100%;height:100%;object-fit:cover}
 
-.phone{position:absolute;left:4%;top:1%;width:27%;aspect-ratio:9/18.5;border-radius:5.2cqw;background:#0B1430;padding:1.3cqw;transform:rotate(-9deg);box-shadow:0 22px 50px -24px rgba(14,26,58,.6);z-index:1}
+.phone{position:absolute;left:4%;top:0;width:28%;aspect-ratio:9/17;border-radius:5.2cqw;background:#0B1430;padding:1.3cqw;transform:rotate(-9deg);box-shadow:0 22px 50px -24px rgba(14,26,58,.6);z-index:1}
 .ph-screen{height:100%;border-radius:4.2cqw;background:linear-gradient(180deg,#F7F9FE,#E7ECF9);padding:3.6cqw 2.4cqw 2.4cqw;display:flex;flex-direction:column;gap:1.3cqw;color:#0E1A3A;font-family:var(--body);overflow:hidden}
-.ph-title{font-weight:700;font-size:2.6cqw;font-family:var(--display)}
-.ph-lbl{font-size:1.8cqw;color:#5A6378;margin-top:1cqw}
-.ph-bal{font-family:var(--display);font-weight:700;font-size:3.2cqw;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.ph-card{display:block;height:8.6cqw;border-radius:1.6cqw;flex:none}
-.ph-card.c1{background:linear-gradient(135deg,#0E1A3A,#1E3FD8);box-shadow:inset 0 0 0 .3cqw rgba(255,255,255,.08)}
-.ph-card.c2{background:linear-gradient(135deg,#E9C77E,#C99A3E);margin-top:-6cqw;margin-inline:1.2cqw}
-.ph-btns{display:flex;gap:1cqw;margin-top:auto}
-.ph-btns i{flex:1;font-style:normal;font-size:1.5cqw;font-weight:600;text-align:center;padding:1.2cqw 0;border-radius:1.4cqw;background:#fff;color:#1E3FD8;box-shadow:0 1px 0 rgba(14,26,58,.08)}
+.ph-title{font-weight:700;font-size:2.7cqw;font-family:var(--display)}
+.ph-mini{display:flex;flex-direction:column;justify-content:space-between;height:11cqw;border-radius:1.8cqw;padding:1.6cqw;background:linear-gradient(135deg,#0E1A3A,#1E3FD8);flex:none;margin-top:.6cqw}
+.ph-chip{width:3.4cqw;height:2.5cqw;border-radius:.6cqw;background:linear-gradient(135deg,#F1D58E,#C99A3E)}
+.ph-dig{font-family:var(--mono);font-size:1.7cqw;color:#EEF1FA;letter-spacing:.08em}
+.ph-btns{display:flex;gap:.9cqw}
+.ph-btns i{flex:1;font-style:normal;font-size:1.45cqw;font-weight:600;text-align:center;padding:1.1cqw 0;border-radius:1.3cqw;background:#fff;color:#1E3FD8;box-shadow:0 1px 0 rgba(14,26,58,.08)}
+.ph-sub{font-size:1.7cqw;font-weight:600;color:#5A6378;margin-top:.6cqw}
+.ph-row{display:flex;align-items:center;gap:1.2cqw}
+.ph-row b{width:3.6cqw;height:3.6cqw;border-radius:50%;flex:none}
+.ph-row .d1{background:#DCE4FD}.ph-row .d2{background:#F5E7C8}.ph-row .d3{background:#D3F0E3}
+.ph-row>span{display:flex;flex-direction:column;gap:.6cqw;flex:1}
+.ph-row em{display:block;height:1cqw;border-radius:1cqw;background:#D5DBEA}
+.ph-row em.s{width:55%;background:#E4E8F2}
 
-.paycard{position:absolute;left:0;bottom:12%;width:70%;aspect-ratio:1.586;border-radius:3.8cqw;padding:4.4cqw 4.8cqw;color:var(--on-navy);z-index:3;
+.paycard{position:absolute;left:0;bottom:7%;width:70%;aspect-ratio:1.586;border-radius:3.8cqw;padding:4.4cqw 4.8cqw;color:var(--on-navy);z-index:3;
   background:
     radial-gradient(120% 140% at 100% 0%, rgba(126,152,255,.55), transparent 55%),
     repeating-radial-gradient(circle at 18% 120%, rgba(255,255,255,.06) 0 1px, transparent 1px 9px),
@@ -104,7 +110,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .paycard .holder{display:flex;justify-content:space-between;align-items:flex-end;font-size:2.4cqw;letter-spacing:.08em}
 .paycard .holder span small{display:block;font-size:.72em;letter-spacing:.06em;color:var(--on-navy-muted);margin-bottom:.4cqw}
 
-.pos{position:absolute;right:1%;bottom:4%;width:25%;aspect-ratio:1/1.8;border-radius:3.6cqw;background:linear-gradient(180deg,#243154,#0B1226);padding:2.4cqw 2.2cqw;transform:rotate(8deg);box-shadow:0 26px 50px -22px rgba(14,26,58,.7), inset 0 1px 0 rgba(255,255,255,.12);display:flex;flex-direction:column;gap:2cqw;z-index:4}
+.pos{position:absolute;right:1%;bottom:2%;width:25%;aspect-ratio:1/1.8;border-radius:3.6cqw;background:linear-gradient(180deg,#243154,#0B1226);padding:2.4cqw 2.2cqw;transform:rotate(8deg);box-shadow:0 26px 50px -22px rgba(14,26,58,.7), inset 0 1px 0 rgba(255,255,255,.12);display:flex;flex-direction:column;gap:2cqw;z-index:4}
 .pos-slip{position:absolute;left:20%;right:20%;top:-6.5cqw;height:7cqw;background:#fff;border-radius:.8cqw .8cqw 0 0;box-shadow:0 -1px 0 rgba(14,26,58,.08);
   background-image:repeating-linear-gradient(180deg,transparent 0 1.3cqw,#D6DCEA 1.3cqw 1.6cqw);background-size:70% 100%;background-repeat:no-repeat;background-position:center 1.2cqw}
 .pos-screen{border-radius:1.6cqw;background:#EEF3FF;padding:2.2cqw 1.6cqw;display:flex;flex-direction:column;align-items:center;gap:.8cqw;color:#0E1A3A;font-family:var(--body)}
@@ -115,10 +121,10 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .pos-keys i{aspect-ratio:1.5;border-radius:.9cqw;background:rgba(255,255,255,.14)}
 .pos-keys .k-red{background:#D9534F}.pos-keys .k-green{background:#1F9D6B}
 
-.stack figcaption{position:absolute;left:0;right:0;bottom:-6%;font-size:13px;color:var(--slate);text-align:left}
+.stack figcaption{margin-top:14px;font-size:13px;color:var(--slate)}
 @media (max-width:860px){
   .hero .wrap{grid-template-columns:1fr}
-  .stack{justify-self:start;max-width:min(420px,100%);margin-bottom:36px}
+  .stack{justify-self:center;max-width:min(400px,100%);margin-bottom:8px}
 }
 
 /* sections */
@@ -138,8 +144,8 @@ section{padding-block:clamp(64px,9vw,112px)}
 .orgs ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .orgs .logo-chip{width:100%;height:76px}
 .orgs .lg-hangipara{--lh:36px}.orgs .lg-odeal{--lh:36px}.orgs .lg-ahlpay{--lh:36px}.orgs .lg-dgpays{--lh:34px}.orgs .lg-belbim{--lh:24px}.orgs .lg-kuveyt{--lh:32px}
-@media (max-width:860px){.orgs ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:420px){.orgs ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.orgs ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.orgs .logo-chip{height:58px;padding:0 10px}.orgs .lg-hangipara,.orgs .lg-kuveyt{--lh:22px}.orgs .lg-odeal,.orgs .lg-ahlpay{--lh:26px}.orgs .lg-dgpays{--lh:24px}.orgs .lg-belbim{--lh:18px}}
+
 
 /* products bento */
 .bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
@@ -248,14 +254,16 @@ footer a{text-decoration:none}
     </div>
 
     <figure class="stack" id="stack">
+      <div class="scene">
       <div class="phone" aria-hidden="true">
         <div class="ph-screen">
           <span class="ph-title">Wallet</span>
-          <span class="ph-lbl">Balance</span>
-          <span class="ph-bal">₺24,580.00</span>
-          <span class="ph-card c1"></span>
-          <span class="ph-card c2"></span>
+          <span class="ph-mini"><span class="ph-chip"></span><span class="ph-dig">•••• 2026</span></span>
           <span class="ph-btns"><i>Send</i><i>QR</i><i>Top up</i></span>
+          <span class="ph-sub">Activity</span>
+          <span class="ph-row"><b class="d1"></b><span><em></em><em class="s"></em></span></span>
+          <span class="ph-row"><b class="d2"></b><span><em></em><em class="s"></em></span></span>
+          <span class="ph-row"><b class="d3"></b><span><em></em><em class="s"></em></span></span>
         </div>
       </div>
       <div class="idcard"><img src="assets/salih-tug.png" alt="Salih Tuğ" width="291" height="330"></div>
@@ -279,6 +287,7 @@ footer a{text-decoration:none}
           <span class="pos-amt">₺1,250.00</span>
         </div>
         <div class="pos-keys"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="k-red"></i><i></i><i class="k-green"></i></div>
+      </div>
       </div>
       <figcaption>The card number marks the years I started a new chapter in my career.</figcaption>
     </figure>
