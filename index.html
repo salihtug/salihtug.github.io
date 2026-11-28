@@ -76,7 +76,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .pframe::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--cobalt),var(--gold))}
 .pframe img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;image-rendering:auto}
 .ptag{position:absolute;left:-44px;bottom:-40px;white-space:nowrap;width:max-content;max-width:calc(100vw - 32px);display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 18px 12px 12px;box-shadow:0 18px 40px -24px rgba(14,26,58,.45)}
-.ptag .logo-chip{width:auto;height:40px;padding:0 10px;border-radius:10px;--lh:20px}
+.ptag .logo-chip{width:auto;height:40px;padding:0 12px;border-radius:10px;--lh:17px}
 .ptag-text{display:flex;flex-direction:column;line-height:1.3}
 .ptag-text strong{font-size:15px;font-weight:600}
 .ptag-text span{font-size:13.5px;color:var(--slate)}
@@ -100,11 +100,11 @@ section{padding-block:clamp(64px,9vw,112px)}
 .orgs ul{list-style:none;margin:0;padding:0}
 .logo-chip{display:inline-flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:12px;width:132px;height:58px;padding:0 14px;flex:none}
 .logo-chip img{width:auto;height:var(--lh,26px);max-width:100%;object-fit:contain}
-.lg-hangipara{--lh:26px}.lg-odeal{--lh:28px}.lg-ahlpay{--lh:25px}.lg-dgpays{--lh:24px}.lg-belbim{--lh:22px}.lg-kuveyt{--lh:19px}
+.lg-hangipara{--lh:24px}.lg-odeal{--lh:26px}.lg-ahlpay{--lh:25px}.lg-dgpays{--lh:24px}.lg-belbim{--lh:22px}.lg-kuveyt{--lh:19px}
 .orgs ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .orgs .logo-chip{width:100%;height:76px}
-.orgs .lg-hangipara{--lh:40px}.orgs .lg-odeal{--lh:42px}.orgs .lg-ahlpay{--lh:34px}.orgs .lg-dgpays{--lh:32px}.orgs .lg-belbim{--lh:30px}.orgs .lg-kuveyt{--lh:26px}
-@media (max-width:860px){.orgs ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.orgs .logo-chip{height:58px;padding:0 10px}.orgs .lg-hangipara{--lh:22px}.orgs .lg-odeal{--lh:24px}.orgs .lg-ahlpay{--lh:22px}.orgs .lg-dgpays{--lh:21px}.orgs .lg-belbim{--lh:19px}.orgs .lg-kuveyt{--lh:16px}}
+.orgs .lg-hangipara{--lh:32px}.orgs .lg-odeal{--lh:34px}.orgs .lg-ahlpay{--lh:34px}.orgs .lg-dgpays{--lh:32px}.orgs .lg-belbim{--lh:30px}.orgs .lg-kuveyt{--lh:26px}
+@media (max-width:860px){.orgs ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.orgs .logo-chip{height:58px;padding:0 10px}.orgs .lg-hangipara{--lh:17px}.orgs .lg-odeal{--lh:21px}.orgs .lg-ahlpay{--lh:22px}.orgs .lg-dgpays{--lh:21px}.orgs .lg-belbim{--lh:19px}.orgs .lg-kuveyt{--lh:16px}}
 
 
 /* products bento */
@@ -214,7 +214,7 @@ footer a{text-decoration:none}
     <figure class="portrait">
       <div class="pframe"><img src="assets/salih-tug@2x.png" srcset="assets/salih-tug.png 1x, assets/salih-tug@2x.png 2x" alt="Salih Tuğ" width="291" height="330"></div>
       <figcaption class="ptag">
-        <span class="logo-chip lg-hangipara"><img src="assets/logos/hangipara.png" alt="HangiPara"></span>
+        <span class="logo-chip lg-hangipara"><img src="assets/logos/hangipara.svg" alt="HangiPara"></span>
         <span class="ptag-text"><strong>Senior Product Manager</strong><span>HangiPara, Istanbul</span></span>
       </figcaption>
     </figure>
@@ -224,8 +224,8 @@ footer a{text-decoration:none}
 <div class="orgs">
   <div class="wrap">
     <ul aria-label="Companies I have worked with">
-      <li><span class="logo-chip lg-hangipara"><img src="assets/logos/hangipara.png" alt="HangiPara"></span></li>
-      <li><span class="logo-chip lg-odeal"><img src="assets/logos/odeal.png" alt="Ödeal"></span></li>
+      <li><span class="logo-chip lg-hangipara"><img src="assets/logos/hangipara.svg" alt="HangiPara"></span></li>
+      <li><span class="logo-chip lg-odeal"><img src="assets/logos/odeal.svg" alt="Ödeal"></span></li>
       <li><span class="logo-chip lg-ahlpay"><img src="assets/logos/ahlpay.svg" alt="AHL Pay"></span></li>
       <li><span class="logo-chip lg-dgpays"><img src="assets/logos/dgpays.svg" alt="Dgpays"></span></li>
       <li><span class="logo-chip lg-belbim"><img src="assets/logos/belbim.svg" alt="Belbim"></span></li>
@@ -294,8 +294,8 @@ footer a{text-decoration:none}
     <h2 class="sec-title">Experience</h2>
     <p class="sec-intro">From retail banking to product and business development at payment and e-money institutions.</p>
     <ol class="jobs">
-<li class="job"><div class="job-org"><span class="logo-chip lg-hangipara"><img src="assets/logos/hangipara.png" alt="HangiPara logo" loading="lazy"></span><div><h3>HangiPara</h3><p class="org-full">HangiPara Elektronik Para ve Ödeme Hizmetleri A.Ş.</p></div></div><div class="job-roles"><div class="role is-current"><div class="role-head"><h4>Senior Product Manager &amp; Business Development</h4><time><span class="live"></span>Apr 2026 – Present</time></div><ul><li>Own 3 product lines end to end: virtual POS (card acceptance), card products (prepaid and virtual cards, issuing) and digital wallet, from business requirements and feasibility to launch, KPI tracking and growth.</li><li>Manage bank integrations and BKM İKS integration, B2B merchant onboarding and back-office (BO) management, together with regulatory reporting and compliance.</li><li>Drive business development and pricing: shape commercial models, partnerships and pricing structures in line with growth and cost targets.</li><li>Lead cross-functional delivery with technology, compliance and partner teams through BRDs, business rules and UAT.</li></ul></div></div></li>
-<li class="job"><div class="job-org"><span class="logo-chip lg-odeal"><img src="assets/logos/odeal.png" alt="Ödeal logo" loading="lazy"></span><div><h3>Ödeal</h3></div></div><div class="job-roles"><div class="role"><div class="role-head"><h4>Senior Product &amp; Business Development Manager</h4><time>Mar 2025 – Apr 2026</time></div><ul><li>Managed a 6-line POS portfolio: CepPOS, Pay by Link, e-Fatura POS, Sade POS, ÖKC POS and Kasa POS, including 3rd-party partners and B2B process follow-up.</li><li>Led new POS product launches from roadmap prioritization and MVP planning to go-live; owned product growth, reconciliation and reporting.</li><li>Tracked physical POS performance KPIs and vendor sustainability to keep the POS product line viable and growing.</li></ul></div></div></li>
+<li class="job"><div class="job-org"><span class="logo-chip lg-hangipara"><img src="assets/logos/hangipara.svg" alt="HangiPara logo" loading="lazy"></span><div><h3>HangiPara</h3><p class="org-full">HangiPara Elektronik Para ve Ödeme Hizmetleri A.Ş.</p></div></div><div class="job-roles"><div class="role is-current"><div class="role-head"><h4>Senior Product Manager &amp; Business Development</h4><time><span class="live"></span>Apr 2026 – Present</time></div><ul><li>Own 3 product lines end to end: virtual POS (card acceptance), card products (prepaid and virtual cards, issuing) and digital wallet, from business requirements and feasibility to launch, KPI tracking and growth.</li><li>Manage bank integrations and BKM İKS integration, B2B merchant onboarding and back-office (BO) management, together with regulatory reporting and compliance.</li><li>Drive business development and pricing: shape commercial models, partnerships and pricing structures in line with growth and cost targets.</li><li>Lead cross-functional delivery with technology, compliance and partner teams through BRDs, business rules and UAT.</li></ul></div></div></li>
+<li class="job"><div class="job-org"><span class="logo-chip lg-odeal"><img src="assets/logos/odeal.svg" alt="Ödeal logo" loading="lazy"></span><div><h3>Ödeal</h3></div></div><div class="job-roles"><div class="role"><div class="role-head"><h4>Senior Product &amp; Business Development Manager</h4><time>Mar 2025 – Apr 2026</time></div><ul><li>Managed a 6-line POS portfolio: CepPOS, Pay by Link, e-Fatura POS, Sade POS, ÖKC POS and Kasa POS, including 3rd-party partners and B2B process follow-up.</li><li>Led new POS product launches from roadmap prioritization and MVP planning to go-live; owned product growth, reconciliation and reporting.</li><li>Tracked physical POS performance KPIs and vendor sustainability to keep the POS product line viable and growing.</li></ul></div></div></li>
 <li class="job"><div class="job-org"><span class="logo-chip lg-ahlpay"><img src="assets/logos/ahlpay.svg" alt="AHL Pay logo" loading="lazy"></span><div><h3>AHL Pay</h3></div></div><div class="job-roles"><div class="role"><div class="role-head"><h4>Product &amp; Business Development Executive</h4><time>Aug 2024 – Mar 2025</time></div><ul><li>Led the product team managing 4 payment products end to end: card, digital wallet, mobile app and virtual POS.</li><li>Set product growth and pricing strategy; managed partnerships, sponsorships and co-branded programs.</li><li>Prepared senior management reports and supported company cost targets.</li></ul></div></div></li>
 <li class="job"><div class="job-org"><span class="logo-chip lg-dgpays"><img src="assets/logos/dgpays.svg" alt="Dgpays logo" loading="lazy"></span><div><h3>Dgpays</h3></div></div><div class="job-roles"><div class="role"><div class="role-head"><h4>Business Development &amp; Key Account Manager</h4><time>Sep 2023 – Aug 2024</time></div><ul><li>Managed key accounts including 3 enterprise clients (PTT, Belbim and Turkcell), tracking their development, financials and daily operations.</li><li>Owned customer and business relationships, meeting reporting and management expectations.</li><li>Prepared feasibility studies to support payment product and management decisions.</li></ul></div></div></li>
 <li class="job"><div class="job-org"><span class="logo-chip lg-belbim"><img src="assets/logos/belbim.svg" alt="Belbim logo" loading="lazy"></span><div><h3>Belbim</h3><p class="org-full">BELBİM Elektronik Para ve Ödeme Hizmetleri A.Ş.</p></div></div><div class="job-roles"><div class="role"><div class="role-head"><h4>Senior Business Development Specialist</h4><time>Jan 2022 – Sep 2023</time></div><ul><li>Delivered 5 project streams: İstanbulkart (Mifare-based prepaid transit card), virtual POS, mobile app, QR payment and transit, while managing 3rd-party vendors.</li><li>Ran demand intake, product management and feasibility studies aligned with company targets.</li><li>Built new partnerships and improved existing processes.</li></ul></div><div class="role"><div class="role-head"><h4>Business Development Specialist</h4><time>Jan 2020 – Jan 2022</time></div><ul><li>Promoted to Senior Business Development Specialist after 2 years (01/2022).</li></ul></div></div></li>
