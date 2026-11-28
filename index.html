@@ -70,11 +70,23 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .btn-ghost{border-color:var(--line);background:var(--surface)}
 .btn-ghost:hover{border-color:var(--ink)}
 
-/* card stack */
-.stack{position:relative;width:100%;max-width:440px;aspect-ratio:1/1.02;justify-self:end;perspective:1100px}
-.idcard{position:absolute;right:0;top:0;width:62%;aspect-ratio:291/330;border-radius:var(--r-lg);overflow:hidden;background:var(--cobalt-soft);transform:rotate(5deg);box-shadow:0 24px 60px -28px rgba(14,26,58,.55);border:6px solid var(--surface)}
+/* hero composition: wallet phone, photo, payment card, POS terminal */
+.stack{position:relative;width:100%;max-width:500px;aspect-ratio:1/1;justify-self:end;perspective:1100px;container-type:inline-size;margin:0}
+.idcard{position:absolute;right:5%;top:2%;width:50%;aspect-ratio:291/330;border-radius:var(--r-lg);overflow:hidden;background:var(--cobalt-soft);transform:rotate(5deg);box-shadow:0 24px 60px -28px rgba(14,26,58,.55);border:5px solid var(--surface);z-index:2}
 .idcard img{width:100%;height:100%;object-fit:cover}
-.paycard{position:absolute;left:0;bottom:4%;width:86%;aspect-ratio:1.586;border-radius:18px;padding:6.5% 7%;color:var(--on-navy);
+
+.phone{position:absolute;left:4%;top:1%;width:27%;aspect-ratio:9/18.5;border-radius:5.2cqw;background:#0B1430;padding:1.3cqw;transform:rotate(-9deg);box-shadow:0 22px 50px -24px rgba(14,26,58,.6);z-index:1}
+.ph-screen{height:100%;border-radius:4.2cqw;background:linear-gradient(180deg,#F7F9FE,#E7ECF9);padding:3.6cqw 2.4cqw 2.4cqw;display:flex;flex-direction:column;gap:1.3cqw;color:#0E1A3A;font-family:var(--body);overflow:hidden}
+.ph-title{font-weight:700;font-size:2.6cqw;font-family:var(--display)}
+.ph-lbl{font-size:1.8cqw;color:#5A6378;margin-top:1cqw}
+.ph-bal{font-family:var(--display);font-weight:700;font-size:3.2cqw;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ph-card{display:block;height:8.6cqw;border-radius:1.6cqw;flex:none}
+.ph-card.c1{background:linear-gradient(135deg,#0E1A3A,#1E3FD8);box-shadow:inset 0 0 0 .3cqw rgba(255,255,255,.08)}
+.ph-card.c2{background:linear-gradient(135deg,#E9C77E,#C99A3E);margin-top:-6cqw;margin-inline:1.2cqw}
+.ph-btns{display:flex;gap:1cqw;margin-top:auto}
+.ph-btns i{flex:1;font-style:normal;font-size:1.5cqw;font-weight:600;text-align:center;padding:1.2cqw 0;border-radius:1.4cqw;background:#fff;color:#1E3FD8;box-shadow:0 1px 0 rgba(14,26,58,.08)}
+
+.paycard{position:absolute;left:0;bottom:12%;width:70%;aspect-ratio:1.586;border-radius:3.8cqw;padding:4.4cqw 4.8cqw;color:var(--on-navy);z-index:3;
   background:
     radial-gradient(120% 140% at 100% 0%, rgba(126,152,255,.55), transparent 55%),
     repeating-radial-gradient(circle at 18% 120%, rgba(255,255,255,.06) 0 1px, transparent 1px 9px),
@@ -82,20 +94,31 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
   box-shadow:0 30px 70px -30px rgba(14,26,58,.8), inset 0 1px 0 rgba(255,255,255,.18);
   transform:rotate(-4deg) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .25s ease;
   display:grid;grid-template-rows:auto 1fr auto auto;font-family:var(--mono)}
-.paycard .top{display:flex;justify-content:space-between;align-items:flex-start;font-family:var(--display);font-weight:700;font-size:clamp(13px,1.4vw,16px);letter-spacing:-.01em}
-.paycard .top small{display:block;font-family:var(--body);font-weight:500;font-size:.78em;color:var(--on-navy-muted);margin-top:2px}
-.paycard .nfc{width:26px;height:26px;opacity:.9}
-.chip{width:15%;aspect-ratio:1.3;border-radius:6px;align-self:center;
-  background:linear-gradient(135deg,#F1D58E,#C99A3E 55%,#A57A26);position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.paycard .top{display:flex;justify-content:space-between;align-items:flex-start;font-family:var(--display);font-weight:700;font-size:3.1cqw;letter-spacing:-.01em}
+.paycard .top small{display:block;font-family:var(--body);font-weight:500;font-size:.72em;color:var(--on-navy-muted);margin-top:.3cqw}
+.paycard .nfc{width:5cqw;height:5cqw;opacity:.9}
+.chip{width:15%;aspect-ratio:1.3;border-radius:1.2cqw;align-self:center;background:linear-gradient(135deg,#F1D58E,#C99A3E 55%,#A57A26);position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
 .chip::before,.chip::after{content:"";position:absolute;inset:30% 0;border-block:1px solid rgba(70,48,10,.45)}
 .chip::after{inset:0 38%;border-block:0;border-inline:1px solid rgba(70,48,10,.45)}
-.paycard .num{font-size:clamp(14px,2vw,21px);letter-spacing:.14em;margin:0 0 8px;text-shadow:0 1px 0 rgba(0,0,0,.35);font-variant-numeric:tabular-nums}
-.paycard .holder{display:flex;justify-content:space-between;align-items:flex-end;font-size:clamp(10px,1.1vw,12.5px);letter-spacing:.08em}
-.paycard .holder span small{display:block;font-size:.72em;letter-spacing:.06em;color:var(--on-navy-muted);margin-bottom:2px}
-.stack figcaption{position:absolute;left:0;right:0;bottom:-34px;font-size:13px;color:var(--slate);text-align:left}
+.paycard .num{font-size:4.3cqw;letter-spacing:.12em;margin:0 0 1.6cqw;text-shadow:0 1px 0 rgba(0,0,0,.35);font-variant-numeric:tabular-nums;white-space:nowrap}
+.paycard .holder{display:flex;justify-content:space-between;align-items:flex-end;font-size:2.4cqw;letter-spacing:.08em}
+.paycard .holder span small{display:block;font-size:.72em;letter-spacing:.06em;color:var(--on-navy-muted);margin-bottom:.4cqw}
+
+.pos{position:absolute;right:1%;bottom:4%;width:25%;aspect-ratio:1/1.8;border-radius:3.6cqw;background:linear-gradient(180deg,#243154,#0B1226);padding:2.4cqw 2.2cqw;transform:rotate(8deg);box-shadow:0 26px 50px -22px rgba(14,26,58,.7), inset 0 1px 0 rgba(255,255,255,.12);display:flex;flex-direction:column;gap:2cqw;z-index:4}
+.pos-slip{position:absolute;left:20%;right:20%;top:-6.5cqw;height:7cqw;background:#fff;border-radius:.8cqw .8cqw 0 0;box-shadow:0 -1px 0 rgba(14,26,58,.08);
+  background-image:repeating-linear-gradient(180deg,transparent 0 1.3cqw,#D6DCEA 1.3cqw 1.6cqw);background-size:70% 100%;background-repeat:no-repeat;background-position:center 1.2cqw}
+.pos-screen{border-radius:1.6cqw;background:#EEF3FF;padding:2.2cqw 1.6cqw;display:flex;flex-direction:column;align-items:center;gap:.8cqw;color:#0E1A3A;font-family:var(--body)}
+.pos-ok{width:5cqw;height:5cqw;border-radius:50%;display:grid;place-items:center;background:#1F9D6B;color:#fff;font-size:2.8cqw;font-weight:700;line-height:1}
+.pos-st{font-size:1.75cqw;font-weight:700;letter-spacing:.06em;color:#1F9D6B}
+.pos-amt{font-family:var(--display);font-size:2.6cqw;font-weight:700;font-variant-numeric:tabular-nums}
+.pos-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1cqw;margin-top:auto}
+.pos-keys i{aspect-ratio:1.5;border-radius:.9cqw;background:rgba(255,255,255,.14)}
+.pos-keys .k-red{background:#D9534F}.pos-keys .k-green{background:#1F9D6B}
+
+.stack figcaption{position:absolute;left:0;right:0;bottom:-6%;font-size:13px;color:var(--slate);text-align:left}
 @media (max-width:860px){
   .hero .wrap{grid-template-columns:1fr}
-  .stack{justify-self:start;max-width:min(360px,92%);margin-bottom:28px}
+  .stack{justify-self:start;max-width:min(420px,100%);margin-bottom:36px}
 }
 
 /* sections */
@@ -103,23 +126,8 @@ section{padding-block:clamp(64px,9vw,112px)}
 .sec-title{font-size:clamp(34px,5vw,56px);line-height:1;font-variation-settings:"wdth" 85;margin-bottom:14px}
 .sec-intro{color:var(--slate);max-width:60ch;margin:0 0 40px}
 
-/* about + receipt */
-.about .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(32px,6vw,80px);align-items:start}
-.about p.summary{font-size:clamp(18px,1.7vw,21px);line-height:1.6;max-width:62ch;margin:0}
-.receipt{background:var(--surface);color:var(--ink);font-family:var(--mono);font-size:14px;padding:26px 24px 30px;border-radius:6px 6px 0 0;position:relative;
-  box-shadow:0 18px 40px -26px rgba(14,26,58,.5);
-  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;
-          mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%}
-.receipt h3{font-family:var(--mono);font-weight:500;font-size:14px;letter-spacing:.04em;text-align:center;margin:0 0 4px}
-.receipt .meta{text-align:center;color:var(--slate);font-size:12.5px;margin:0 0 16px}
-.receipt dl{margin:0;display:grid;gap:9px}
-.receipt .row{display:flex;align-items:baseline;gap:8px}
-.receipt dt{color:var(--slate)}
-.receipt .row::after{content:"";order:2;flex:1;border-bottom:1px dotted var(--line);transform:translateY(-4px)}
-.receipt dd{order:3;margin:0;font-weight:500;font-variant-numeric:tabular-nums}
-.receipt .total{border-top:1px dashed var(--line);margin-top:16px;padding-top:14px;text-align:center;font-weight:500}
-.receipt .ok{display:inline-block;margin-top:10px;padding:4px 12px;border:1.5px solid var(--cobalt);color:var(--cobalt);border-radius:6px;transform:rotate(-4deg);font-size:13px;letter-spacing:.06em}
-@media (max-width:860px){.about .wrap{grid-template-columns:1fr}.receipt{max-width:380px}}
+/* about */
+.about p.summary{font-size:clamp(18px,1.8vw,22px);line-height:1.6;max-width:68ch;margin:0}
 
 /* logos */
 .orgs{padding-block:0 clamp(24px,4vw,40px)}
@@ -240,6 +248,16 @@ footer a{text-decoration:none}
     </div>
 
     <figure class="stack" id="stack">
+      <div class="phone" aria-hidden="true">
+        <div class="ph-screen">
+          <span class="ph-title">Wallet</span>
+          <span class="ph-lbl">Balance</span>
+          <span class="ph-bal">₺24,580.00</span>
+          <span class="ph-card c1"></span>
+          <span class="ph-card c2"></span>
+          <span class="ph-btns"><i>Send</i><i>QR</i><i>Top up</i></span>
+        </div>
+      </div>
       <div class="idcard"><img src="assets/salih-tug.png" alt="Salih Tuğ" width="291" height="330"></div>
       <div class="paycard" aria-label="Illustration of a payment card in Salih Tuğ's name">
         <div class="top">
@@ -252,6 +270,15 @@ footer a{text-decoration:none}
           <span><small>CARDHOLDER</small>SALIH TUG</span>
           <span><small>SINCE</small>08/17</span>
         </div>
+      </div>
+      <div class="pos" aria-hidden="true">
+        <span class="pos-slip"></span>
+        <div class="pos-screen">
+          <span class="pos-ok">✓</span>
+          <span class="pos-st">APPROVED</span>
+          <span class="pos-amt">₺1,250.00</span>
+        </div>
+        <div class="pos-keys"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="k-red"></i><i></i><i class="k-green"></i></div>
       </div>
       <figcaption>The card number marks the years I started a new chapter in my career.</figcaption>
     </figure>
@@ -273,23 +300,8 @@ footer a{text-decoration:none}
 
 <section class="about" id="about">
   <div class="wrap">
-    <div>
-      <h2 class="sec-title">About me</h2>
-      <p class="summary">Senior Product Manager with 7+ years of experience in banking, payments and fintech, focused on POS and virtual POS, card products (prepaid and virtual cards), digital wallets and e-money. Has owned payment products end to end at licensed payment and e-money institutions, from business requirements and feasibility through bank integrations, merchant onboarding, launch, KPI tracking and growth. Managed a 6-line POS portfolio at Ödeal; card, wallet and virtual POS products at AHL Pay and HangiPara; and İstanbulkart and payment projects at Belbim. Combines product management with business development, pricing, partnerships and co-branded programs, working cross-functionally with technology, compliance and partners through BRDs, business rules and UAT.</p>
-    </div>
-    <div class="receipt" role="group" aria-label="Key figures">
-      <h3>CAREER SUMMARY</h3>
-      <p class="meta">salihtug.github.io</p>
-      <dl>
-        <div class="row"><dt>Experience</dt><dd>7+ yrs</dd></div>
-        <div class="row"><dt>POS products (Ödeal)</dt><dd>6</dd></div>
-        <div class="row"><dt>Product lines (HangiPara)</dt><dd>3</dd></div>
-        <div class="row"><dt>Payment products (AHL Pay)</dt><dd>4</dd></div>
-        <div class="row"><dt>Project streams (Belbim)</dt><dd>5</dd></div>
-        <div class="row"><dt>Enterprise clients (Dgpays)</dt><dd>3</dd></div>
-      </dl>
-      <div class="total">TRANSACTION RESULT<br><span class="ok">APPROVED</span></div>
-    </div>
+    <h2 class="sec-title">About me</h2>
+    <p class="summary">Senior Product Manager with 7+ years of experience in banking, payments and fintech, focused on POS and virtual POS, card products (prepaid and virtual cards), digital wallets and e-money. Has owned payment products end to end at licensed payment and e-money institutions, from business requirements and feasibility through bank integrations, merchant onboarding, launch, KPI tracking and growth. Managed a 6-line POS portfolio at Ödeal; card, wallet and virtual POS products at AHL Pay and HangiPara; and İstanbulkart and payment projects at Belbim. Combines product management with business development, pricing, partnerships and co-branded programs, working cross-functionally with technology, compliance and partners through BRDs, business rules and UAT.</p>
   </div>
 </section>
 
