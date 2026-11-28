@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Layout: left-aligned editorial column; hero pairs the intro with a stacked "ID card + payment card"; products sit in an uneven bento; experience is a logo-led timeline. */
+/* Layout: left-aligned editorial column; hero pairs the intro with a framed portrait and a business-card tag; products sit in an uneven bento; experience is a logo-led timeline. */
 :root{
   --paper:#F3F5FA; --surface:#FFFFFF; --ink:#0E1A3A; --slate:#4B5670; --line:#DCE1EC;
   --cobalt:#1E3FD8; --cobalt-soft:#E4E9FD; --gold:#C99A3E; --navy:#0E1A3A; --navy-2:#16265A; --on-navy:#EEF1FA; --on-navy-muted:#AEB8D6;
@@ -70,62 +70,22 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .btn-ghost{border-color:var(--line);background:var(--surface)}
 .btn-ghost:hover{border-color:var(--ink)}
 
-/* hero composition: wallet phone, photo, payment card, POS terminal */
-.stack{width:100%;max-width:500px;justify-self:end;margin:0}
-.scene{position:relative;width:100%;aspect-ratio:1/.96;perspective:1100px;container-type:inline-size}
-.idcard{position:absolute;right:5%;top:2%;width:50%;aspect-ratio:291/330;border-radius:var(--r-lg);overflow:hidden;background:var(--cobalt-soft);transform:rotate(5deg);box-shadow:0 24px 60px -28px rgba(14,26,58,.55);border:5px solid var(--surface);z-index:2}
-.idcard img{width:100%;height:100%;object-fit:cover}
-
-.phone{position:absolute;left:4%;top:0;width:28%;aspect-ratio:9/17;border-radius:5.2cqw;background:#0B1430;padding:1.3cqw;transform:rotate(-9deg);box-shadow:0 22px 50px -24px rgba(14,26,58,.6);z-index:1}
-.ph-screen{height:100%;border-radius:4.2cqw;background:linear-gradient(180deg,#F7F9FE,#E7ECF9);padding:3.6cqw 2.4cqw 2.4cqw;display:flex;flex-direction:column;gap:1.3cqw;color:#0E1A3A;font-family:var(--body);overflow:hidden}
-.ph-title{font-weight:700;font-size:2.7cqw;font-family:var(--display)}
-.ph-mini{display:flex;flex-direction:column;justify-content:space-between;height:11cqw;border-radius:1.8cqw;padding:1.6cqw;background:linear-gradient(135deg,#0E1A3A,#1E3FD8);flex:none;margin-top:.6cqw}
-.ph-chip{width:3.4cqw;height:2.5cqw;border-radius:.6cqw;background:linear-gradient(135deg,#F1D58E,#C99A3E)}
-.ph-dig{font-family:var(--mono);font-size:1.7cqw;color:#EEF1FA;letter-spacing:.08em}
-.ph-btns{display:flex;gap:.9cqw}
-.ph-btns i{flex:1;font-style:normal;font-size:1.45cqw;font-weight:600;text-align:center;padding:1.1cqw 0;border-radius:1.3cqw;background:#fff;color:#1E3FD8;box-shadow:0 1px 0 rgba(14,26,58,.08)}
-.ph-sub{font-size:1.7cqw;font-weight:600;color:#5A6378;margin-top:.6cqw}
-.ph-row{display:flex;align-items:center;gap:1.2cqw}
-.ph-row b{width:3.6cqw;height:3.6cqw;border-radius:50%;flex:none}
-.ph-row .d1{background:#DCE4FD}.ph-row .d2{background:#F5E7C8}.ph-row .d3{background:#D3F0E3}
-.ph-row>span{display:flex;flex-direction:column;gap:.6cqw;flex:1}
-.ph-row em{display:block;height:1cqw;border-radius:1cqw;background:#D5DBEA}
-.ph-row em.s{width:55%;background:#E4E8F2}
-
-.paycard{position:absolute;left:0;bottom:7%;width:70%;aspect-ratio:1.586;border-radius:3.8cqw;padding:4.4cqw 4.8cqw;color:var(--on-navy);z-index:3;
-  background:
-    radial-gradient(120% 140% at 100% 0%, rgba(126,152,255,.55), transparent 55%),
-    repeating-radial-gradient(circle at 18% 120%, rgba(255,255,255,.06) 0 1px, transparent 1px 9px),
-    linear-gradient(135deg,#0E1A3A 0%,#1A2D78 58%,#1E3FD8 100%);
-  box-shadow:0 30px 70px -30px rgba(14,26,58,.8), inset 0 1px 0 rgba(255,255,255,.18);
-  transform:rotate(-4deg) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .25s ease;
-  display:grid;grid-template-rows:auto 1fr auto auto;font-family:var(--mono)}
-.paycard .top{display:flex;justify-content:space-between;align-items:flex-start;font-family:var(--display);font-weight:700;font-size:3.1cqw;letter-spacing:-.01em}
-.paycard .top small{display:block;font-family:var(--body);font-weight:500;font-size:.72em;color:var(--on-navy-muted);margin-top:.3cqw}
-.paycard .nfc{width:5cqw;height:5cqw;opacity:.9}
-.chip{width:15%;aspect-ratio:1.3;border-radius:1.2cqw;align-self:center;background:linear-gradient(135deg,#F1D58E,#C99A3E 55%,#A57A26);position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
-.chip::before,.chip::after{content:"";position:absolute;inset:30% 0;border-block:1px solid rgba(70,48,10,.45)}
-.chip::after{inset:0 38%;border-block:0;border-inline:1px solid rgba(70,48,10,.45)}
-.paycard .num{font-size:4.3cqw;letter-spacing:.12em;margin:0 0 1.6cqw;text-shadow:0 1px 0 rgba(0,0,0,.35);font-variant-numeric:tabular-nums;white-space:nowrap}
-.paycard .holder{display:flex;justify-content:space-between;align-items:flex-end;font-size:2.4cqw;letter-spacing:.08em}
-.paycard .holder span small{display:block;font-size:.72em;letter-spacing:.06em;color:var(--on-navy-muted);margin-bottom:.4cqw}
-
-.pos{position:absolute;right:1%;bottom:2%;width:25%;aspect-ratio:1/1.8;border-radius:3.6cqw;background:linear-gradient(180deg,#243154,#0B1226);padding:2.4cqw 2.2cqw;transform:rotate(8deg);box-shadow:0 26px 50px -22px rgba(14,26,58,.7), inset 0 1px 0 rgba(255,255,255,.12);display:flex;flex-direction:column;gap:2cqw;z-index:4}
-.pos-slip{position:absolute;left:20%;right:20%;top:-6.5cqw;height:7cqw;background:#fff;border-radius:.8cqw .8cqw 0 0;box-shadow:0 -1px 0 rgba(14,26,58,.08);
-  background-image:repeating-linear-gradient(180deg,transparent 0 1.3cqw,#D6DCEA 1.3cqw 1.6cqw);background-size:70% 100%;background-repeat:no-repeat;background-position:center 1.2cqw}
-.pos-screen{border-radius:1.6cqw;background:#EEF3FF;padding:2.2cqw 1.6cqw;display:flex;flex-direction:column;align-items:center;gap:.8cqw;color:#0E1A3A;font-family:var(--body)}
-.pos-ok{width:5cqw;height:5cqw;border-radius:50%;display:grid;place-items:center;background:#1F9D6B;color:#fff;font-size:2.8cqw;font-weight:700;line-height:1}
-.pos-st{font-size:1.75cqw;font-weight:700;letter-spacing:.06em;color:#1F9D6B}
-.pos-amt{font-family:var(--display);font-size:2.6cqw;font-weight:700;font-variant-numeric:tabular-nums}
-.pos-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1cqw;margin-top:auto}
-.pos-keys i{aspect-ratio:1.5;border-radius:.9cqw;background:rgba(255,255,255,.14)}
-.pos-keys .k-red{background:#D9534F}.pos-keys .k-green{background:#1F9D6B}
-
-.stack figcaption{margin-top:14px;font-size:13px;color:var(--slate)}
+/* portrait */
+.portrait{position:relative;justify-self:end;width:100%;max-width:340px;margin:0 28px 28px 0}
+.pframe{position:relative;aspect-ratio:4/4.6;border-radius:28px;overflow:hidden;background:linear-gradient(165deg,var(--cobalt-soft) 0%,var(--surface) 78%);border:1px solid var(--line)}
+.pframe::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--cobalt),var(--gold))}
+.pframe img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.ptag{position:absolute;left:-28px;bottom:-26px;display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 18px 12px 12px;box-shadow:0 18px 40px -24px rgba(14,26,58,.45)}
+.ptag .logo-chip{width:auto;height:44px;padding:0 12px;border-radius:10px;--lh:22px}
+.ptag-text{display:flex;flex-direction:column;line-height:1.3}
+.ptag-text strong{font-size:15px;font-weight:600}
+.ptag-text span{font-size:13.5px;color:var(--slate)}
 @media (max-width:860px){
   .hero .wrap{grid-template-columns:1fr}
-  .stack{justify-self:center;max-width:min(400px,100%);margin-bottom:8px}
+  .portrait{justify-self:start;order:-1;max-width:min(300px,78%);margin-bottom:44px}
+  .ptag{left:auto;right:-36px;bottom:-24px}
 }
+@media (max-width:420px){.ptag{right:-18%}}
 
 /* sections */
 section{padding-block:clamp(64px,9vw,112px)}
@@ -215,9 +175,7 @@ footer{background:var(--navy);color:var(--on-navy-muted);font-size:14px;padding-
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 footer a{text-decoration:none}
 
-@keyframes deal{from{transform:translate(-18px,26px) rotate(-10deg);opacity:0}to{transform:rotate(-4deg);opacity:1}}
-@media (prefers-reduced-motion:no-preference){.paycard{animation:deal .9s cubic-bezier(.2,.8,.2,1) .15s backwards}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.paycard{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -253,43 +211,12 @@ footer a{text-decoration:none}
       </div>
     </div>
 
-    <figure class="stack" id="stack">
-      <div class="scene">
-      <div class="phone" aria-hidden="true">
-        <div class="ph-screen">
-          <span class="ph-title">Wallet</span>
-          <span class="ph-mini"><span class="ph-chip"></span><span class="ph-dig">•••• 2026</span></span>
-          <span class="ph-btns"><i>Send</i><i>QR</i><i>Top up</i></span>
-          <span class="ph-sub">Activity</span>
-          <span class="ph-row"><b class="d1"></b><span><em></em><em class="s"></em></span></span>
-          <span class="ph-row"><b class="d2"></b><span><em></em><em class="s"></em></span></span>
-          <span class="ph-row"><b class="d3"></b><span><em></em><em class="s"></em></span></span>
-        </div>
-      </div>
-      <div class="idcard"><img src="assets/salih-tug.png" alt="Salih Tuğ" width="291" height="330"></div>
-      <div class="paycard" aria-label="Illustration of a payment card in Salih Tuğ's name">
-        <div class="top">
-          <span>Salih Tuğ<small>Product &amp; Business Development</small></span>
-          <svg class="nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 7.5c1.5 2.8 1.5 6.2 0 9M12.5 5.5c2.4 4 2.4 9 0 13M16.5 3.5c3.3 5.3 3.3 11.7 0 17"/></svg>
-        </div>
-        <div class="chip" aria-hidden="true"></div>
-        <p class="num">2017 2020 2023 2026</p>
-        <div class="holder">
-          <span><small>CARDHOLDER</small>SALIH TUG</span>
-          <span><small>SINCE</small>08/17</span>
-        </div>
-      </div>
-      <div class="pos" aria-hidden="true">
-        <span class="pos-slip"></span>
-        <div class="pos-screen">
-          <span class="pos-ok">✓</span>
-          <span class="pos-st">APPROVED</span>
-          <span class="pos-amt">₺1,250.00</span>
-        </div>
-        <div class="pos-keys"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="k-red"></i><i></i><i class="k-green"></i></div>
-      </div>
-      </div>
-      <figcaption>The card number marks the years I started a new chapter in my career.</figcaption>
+    <figure class="portrait">
+      <div class="pframe"><img src="assets/salih-tug.png" alt="Salih Tuğ" width="291" height="330"></div>
+      <figcaption class="ptag">
+        <span class="logo-chip lg-hangipara"><img src="assets/logos/hangipara.png" alt="HangiPara"></span>
+        <span class="ptag-text"><strong>Senior Product Manager</strong><span>HangiPara, Istanbul</span></span>
+      </figcaption>
     </figure>
   </div>
 </header>
@@ -428,21 +355,6 @@ footer a{text-decoration:none}
 
 <script>
   document.getElementById('y').textContent = new Date().getFullYear();
-  (function(){
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var stack = document.getElementById('stack');
-    var card = stack && stack.querySelector('.paycard');
-    if (!card) return;
-    stack.addEventListener('pointermove', function(e){
-      var r = stack.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      card.style.setProperty('--ry', (x * 14).toFixed(2) + 'deg');
-      card.style.setProperty('--rx', (-y * 14).toFixed(2) + 'deg');
-    });
-    stack.addEventListener('pointerleave', function(){
-      card.style.setProperty('--ry', '0deg'); card.style.setProperty('--rx', '0deg');
-    });
-  })();
 </script>
 </body>
 </html>
